@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "319185206236",
+    "project_id": "pesanmakan-afbda",
+    "storage_bucket": "pesanmakan-afbda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:319185206236:android:b35fe2a96d996e879cad19",
+        "android_client_info": {
+          "package_name": "com.example.pesanmakan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "319185206236-p2tmdbga3a4m7jc5e0t3ghgpumm26g9p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-qrkJs0AJ0QQ7tjcJD94IfkCHZRoS3UY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "319185206236-p2tmdbga3a4m7jc5e0t3ghgpumm26g9p.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "319185206236-o24s6bn7n311oce21nfh9d9hepvk1v3f.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pesanmakan"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
