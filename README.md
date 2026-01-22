@@ -8,20 +8,20 @@ Aplikasi ini menyediakan beberapa menu makanan seperti burger, pizza, dan minuma
 
 ## FITUR UTAMA
 
-• Registrasi dan Login Pengguna sebagai Pelanggan atau Admin
-• Tampilan Menu Makanan (Pencarian, Promosi, Menu Makanan)
-• Pencarian Menu  
-• Keranjang Pesanan (Menambah item makanan)  
-• Struk Pemesanan 
-• Riwayat Transaksi Pengguna 
-• Laporan Penjualan untuk Admin
-• Profil Pengguna
+* Registrasi dan Login Pengguna sebagai Pelanggan atau Admin
+* Tampilan Menu Makanan (Pencarian, Promosi, Menu Makanan)
+* Pencarian Menu  
+* Keranjang Pesanan (Menambah item makanan)  
+* Struk Pemesanan 
+* Riwayat Transaksi Pengguna 
+* Laporan Penjualan untuk Admin
+* Profil Pengguna
 
 ## DESAIN UI (FIGMA)
 
 Desain antarmuka aplikasi BiteCraftKitchen dibuat menggunakan Figma sebagai acuan perancangan UI/UX sebelum proses implementasi aplikasi menggunakan Flutter.
 
-🔗 **Link Figma:**  
+ **Link Figma:**  
 https://www.figma.com/design/9yPctFCbbjc8Ru5muR2bit/BiteCraftKithen?node-id=0-1&t=8pDPbgjt9WDg92Ir-1
 
 ## TEKNOLOGI YANG DIGUNAKAN
@@ -123,21 +123,20 @@ lib/
 ## AKSES PENGGUNA
 
 ### User
-• Melihat menu  
-• Melihat detail produk
-• Melakukan pemesanan  
-• Melihat riwayat transaksi  
-• Melihat struk pemesanan  
-• Edit Profil
-• Keluar Akun
+* Melihat menu  
+* Melihat detail produk
+* Melakukan pemesanan  
+* Melihat riwayat transaksi  
+* Melihat struk pemesanan  
+* Edit Profil
+* Keluar Akun
 
 ### Admin
-• Melihat laporan penjualan  
-• Melihat rekap transaksi  
-• Keluar Akun
----
+* Melihat laporan penjualan  
+* Melihat rekap transaksi  
+* Keluar Akun
 
-## 📁 STRUKTUR FOLDER
+## STRUKTUR FOLDER
 
 ### main.dart
 
@@ -146,7 +145,6 @@ Untuk menjalankan aplikasi Flutter serta melakukan proses inisialisasi awal dan 
 ### firebase_options.dart
 
 Konfigurasi Firebase yang digunakan untuk menghubungkan aplikasi Flutter dengan layanan Firebase sesuai dengan platform yang digunakan.
----
 
 ### models/
 
@@ -163,7 +161,6 @@ Model untuk menyimpan data sementara pesanan pengguna di keranjang.
 #### Order
 
 Model untuk merepresentasikan data transaksi atau pemesanan.
----
 
 ### services/
 
@@ -180,7 +177,6 @@ Pengelolaan data keranjang pesanan pengguna, seperti tambah, ubah jumlah, dan ha
 #### Order
 
 Proses pembuatan, perhitungan, dan penyimpanan data pesanan ke dalam sistem.
----
 
 ### screens/
 
