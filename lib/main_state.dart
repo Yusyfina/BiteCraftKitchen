@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pesanmakan/utils/warna.dart';
-import 'pelanggan/home_page.dart';
-import 'pelanggan/cari_makanan.dart';
-import 'pelanggan/belanja.dart';
-import 'profil/pengguna.dart';
+import 'screens/pelanggan/home_page.dart';
+import 'screens/pelanggan/cari_makanan.dart';
+import 'screens/pelanggan/belanja.dart';
+import 'screens/profil/pengguna.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -31,6 +31,7 @@ class MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       body: IndexedStack(index: selectedIndex, children: pages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selectedIndex,
@@ -56,12 +57,12 @@ class MainPageState extends State<MainPage> {
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_cart_outlined),
             activeIcon: Icon(Icons.shopping_cart),
-            label: 'Belanja',
+            label: 'Keranjang',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
             activeIcon: Icon(Icons.person),
-            label: 'Pengguna',
+            label: 'Profile',
           ),
         ],
       ),

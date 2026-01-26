@@ -22,13 +22,16 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+    final size = MediaQuery.of(context).size;
 
-      // Appbar untuk pencarian
+    return Scaffold(
+      backgroundColor: Colors.white,
+
       appBar: AppBar(
         backgroundColor: Colors.white,
+        leadingWidth: 40,
         elevation: 0,
+        titleSpacing: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
@@ -39,42 +42,50 @@ class _SearchPageState extends State<SearchPage> {
             );
           },
         ),
-        title: SearchBarWidget(
-          onChanged: (value) {
-            setState(() {
-              searchQuery = value;
-            });
-          },
+        title: Padding(
+          padding: const EdgeInsets.only(left: 4, right: 16),
+          child: SizedBox(
+            width: 340,
+            child: SearchBarWidget(
+              onChanged: (value) {
+                setState(() {
+                  searchQuery = value;
+                });
+              },
+            ),
+          ),
         ),
       ),
 
-      // Body pencarian produk
-      body: StreamBuilder<List<Product>>(
-        stream: productService.getProducts('Semua', searchQuery),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: size.width * 0.08,
+          vertical: size.height * 0.02,
+        ),
+        child: StreamBuilder<List<Product>>(
+          stream: productService.getProducts('Semua', searchQuery),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-          if (snapshot.hasError) {
-            return Center(child: Text('Error: ${snapshot.error}'));
-          }
+            if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            }
 
-          if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('Produk tidak ditemukan'));
-          }
+            if (!snapshot.hasData || snapshot.data!.isEmpty) {
+              return const Center(child: Text('Produk tidak ditemukan'));
+            }
 
-          final products = snapshot.data!;
+            final products = snapshot.data!;
 
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: GridView.builder(
-              padding: const EdgeInsets.only(top: 18),
+            return GridView.builder(
+              padding: const EdgeInsets.only(top: 2),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.75,
+                crossAxisSpacing: 20,
+                mainAxisSpacing: 20,
+                childAspectRatio: 0.80,
               ),
               itemCount: products.length,
               itemBuilder: (context, index) {
@@ -112,9 +123,9 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 );
               },
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

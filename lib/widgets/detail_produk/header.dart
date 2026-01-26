@@ -13,8 +13,12 @@ class ProductHeader extends StatelessWidget {
       height: 280,
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(colors: [secondaryColor, secondaryColor]),
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30)),
+        gradient: RadialGradient(
+          center: Alignment.topCenter,
+          radius: 0.9,
+          colors: [secondaryColor, primaryColor],
+          stops: const [0.3, 1.0],
+        ),
       ),
       child: Stack(
         children: [

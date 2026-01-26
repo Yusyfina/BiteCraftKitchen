@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart'; 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:pesanmakan/utils/warna.dart';
 
 class BuatAkun extends StatefulWidget {
@@ -105,7 +105,6 @@ class _BuatAkunState extends State<BuatAkun> {
                 'Buat Akun',
                 style: TextStyle(
                   fontSize: MediaQuery.of(context).size.width * 0.07,
-                  fontWeight: FontWeight.bold,
                 ),
               ),
 

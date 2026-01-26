@@ -38,7 +38,7 @@ class CategoryWidget extends StatelessWidget {
     ];
 
     return SizedBox(
-      height: 110,
+      height: 140,
       width: double.infinity,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -58,8 +58,8 @@ class CategoryWidget extends StatelessWidget {
               child: Column(
                 children: [
                   Container(
-                    width: 64,
-                    height: 64,
+                    width: 74,
+                    height: 74,
                     decoration: BoxDecoration(
                       color: isActive
                           ? primaryColor
@@ -80,11 +80,11 @@ class CategoryWidget extends StatelessWidget {
                   Text(
                     label,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: isActive
                           ? FontWeight.bold
                           : FontWeight.normal,
-                      color: isActive ? primaryColor : Colors.grey,
+                      color: isActive ? primaryColor : Colors.grey.shade600,
                     ),
                   ),
                 ],

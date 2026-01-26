@@ -66,6 +66,7 @@ class TentangContent extends StatelessWidget {
         child: Text(
           text,
           style: const TextStyle(
+            fontWeight: FontWeight.bold,
             color: Colors.black87,
             fontSize: 13,
             height: 1.6,

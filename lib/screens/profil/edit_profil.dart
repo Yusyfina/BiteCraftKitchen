@@ -1,9 +1,9 @@
 import 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:pesanmakan/utils/warna.dart';
 
 class EditProfilPage extends StatefulWidget {
@@ -16,14 +16,17 @@ class EditProfilPage extends StatefulWidget {
 class _EditProfilPageState extends State<EditProfilPage> {
   final _namaController = TextEditingController();
   File? _image;
+  String? _photoBase64;
   bool _loading = false;
 
   final uid = FirebaseAuth.instance.currentUser!.uid;
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
     super.initState();
     _loadData();
+    _retrieveLostImage();
   }
 
   @override
@@ -40,43 +43,77 @@ class _EditProfilPageState extends State<EditProfilPage> {
 
     if (doc.exists) {
       _namaController.text = doc.data()?['nama'] ?? '';
+      _photoBase64 = doc.data()?['photoBase64'];
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<void> _retrieveLostImage() async {
+    final response = await _picker.retrieveLostData();
+    if (response.isEmpty) return;
+
+    if (response.file != null && mounted) {
+      setState(() {
+        _image = File(response.file!.path);
+        _photoBase64 = null;
+      });
     }
   }
 
   Future<void> _pickImage() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 40,
+      maxWidth: 400,
+    );
 
-    if (picked != null) {
-      setState(() => _image = File(picked.path));
+    if (picked != null && mounted) {
+      setState(() {
+        _image = File(picked.path);
+        _photoBase64 = null;
+      });
     }
-  }
-
-  Future<String?> _uploadPhoto() async {
-    if (_image == null) return null;
-
-    final ref = FirebaseStorage.instance.ref('foto_profil/$uid.jpg');
-    await ref.putFile(_image!);
-    return await ref.getDownloadURL();
   }
 
   Future<void> _simpan() async {
     setState(() => _loading = true);
 
-    final photoUrl = await _uploadPhoto();
+    try {
+      String? base64Image;
 
-    await FirebaseFirestore.instance.collection('akun').doc(uid).set({
-      'nama': _namaController.text,
-      if (photoUrl != null) 'photoUrl': photoUrl,
-    }, SetOptions(merge: true));
+      if (_image != null) {
+        final bytes = await _image!.readAsBytes();
+        base64Image = base64Encode(bytes);
+      }
 
-    if (!mounted) return;
+      await FirebaseFirestore.instance.collection('akun').doc(uid).set({
+        'nama': _namaController.text.trim(),
+        if (base64Image != null) 'photoBase64': base64Image,
+      }, SetOptions(merge: true));
 
-    setState(() => _loading = false);
-    Navigator.pop(context);
+      if (!mounted) return;
+      Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Gagal menyimpan profil')));
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    ImageProvider? avatarImage;
+
+    if (_image != null) {
+      avatarImage = FileImage(_image!);
+    } else if (_photoBase64 != null) {
+      avatarImage = MemoryImage(base64Decode(_photoBase64!));
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Edit Profil')),
       body: Padding(
@@ -87,8 +124,8 @@ class _EditProfilPageState extends State<EditProfilPage> {
               onTap: _pickImage,
               child: CircleAvatar(
                 radius: 45,
-                backgroundImage: _image != null ? FileImage(_image!) : null,
-                child: _image == null
+                backgroundImage: avatarImage,
+                child: avatarImage == null
                     ? const Icon(Icons.add_a_photo, size: 30)
                     : null,
               ),
@@ -97,11 +134,21 @@ class _EditProfilPageState extends State<EditProfilPage> {
             TextField(
               controller: _namaController,
               decoration: const InputDecoration(
-                labelText: 'Nama',
-                border: OutlineInputBorder(),
+                hintText: 'Nama',
+                floatingLabelStyle: TextStyle(color: primaryColor),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: primaryColor, width: 2),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Color.fromARGB(255, 54, 13, 13),
+                  ),
+                ),
               ),
             ),
+
             const SizedBox(height: 24),
+
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -113,6 +160,7 @@ class _EditProfilPageState extends State<EditProfilPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
+
                 onPressed: _loading ? null : _simpan,
                 child: _loading
                     ? const SizedBox(

@@ -33,7 +33,7 @@ class DetailTransaksiPage extends StatelessWidget {
           }
 
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             children: [
               Text('Order ID: $orderId'),
               Text(DateFormat('dd MMM yyyy HH:mm').format(tanggal)),

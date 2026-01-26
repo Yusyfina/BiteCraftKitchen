@@ -91,8 +91,7 @@ class _MasukState extends State<Masuk> {
             Text(
               'Selamat Datang\nBiteCraft Kitchen',
               style: TextStyle(
-                fontSize: MediaQuery.of(context).size.width * 0.065,
-                fontWeight: FontWeight.bold,
+                fontSize: MediaQuery.of(context).size.width * 0.07,
               ),
             ),
 
@@ -120,7 +119,9 @@ class _MasukState extends State<Masuk> {
                   borderSide: BorderSide(color: primaryColor, width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.grey.shade400),
+                  borderSide: BorderSide(
+                    color: const Color.fromARGB(255, 54, 13, 13),
+                  ),
                 ),
               ),
             ),

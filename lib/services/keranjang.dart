@@ -111,4 +111,18 @@ class CartService {
 
     return snapshot.docs.map((doc) => CartItem.fromMap(doc.data())).toList();
   }
+
+  Stream<List<CartItem>> streamCartItems() {
+    return _db
+        .collection('users')
+        .doc(userId)
+        .collection('cart')
+        .orderBy('createdAt')
+        .snapshots()
+        .map((snapshot) {
+          return snapshot.docs
+              .map((doc) => CartItem.fromMap(doc.data()))
+              .toList();
+        });
+  }
 }

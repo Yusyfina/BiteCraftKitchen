@@ -49,9 +49,9 @@ class _BelanjaPageState extends State<BelanjaPage> {
     } catch (e) {
       debugPrint('ERROR ORDER: $e');
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal menyimpan pesanan')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Gagal menyimpan pesanan')));
     }
   }
 
@@ -128,65 +128,70 @@ class _BelanjaPageState extends State<BelanjaPage> {
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
-        title: FutureBuilder<List<CartItem>>(
-          future: cartService.getCartItems(),
+        title: StreamBuilder<List<CartItem>>(
+          stream: cartService.streamCartItems(),
           builder: (context, snapshot) {
             if (!snapshot.hasData) return const Text('Keranjang');
 
-            final totalItem =
-                snapshot.data!.fold(0, (sum, item) => sum + item.qty);
+            final totalItem = snapshot.data!.fold(
+              0,
+              (sum, item) => sum + item.qty,
+            );
 
             return Text('$totalItem item di Keranjang');
           },
         ),
       ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: MediaQuery.of(context).size.width * 0.08,
+          vertical: MediaQuery.of(context).size.height * 0.02,
+        ),
+        child: StreamBuilder<List<CartItem>>(
+          stream: cartService.streamCartItems(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-      body: FutureBuilder<List<CartItem>>(
-        future: cartService.getCartItems(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
+            if (!snapshot.hasData || snapshot.data!.isEmpty) {
+              return const Center(child: Text('Keranjang kosong'));
+            }
 
-          if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('Keranjang kosong'));
-          }
+            final items = snapshot.data!;
+            final subtotal = items.fold(0, (sum, item) => sum + item.itemTotal);
+            final total = subtotal + biayaLayanan;
 
-          final items = snapshot.data!;
-          final subtotal = items.fold(0, (sum, item) => sum + item.itemTotal);
-          final total = subtotal + biayaLayanan;
-
-          return Column(
-            children: [
-              Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: items.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    return CartItemCard(
-                      item: items[index],
-                      cartService: cartService,
-                      onRefresh: _refresh,
-                    );
-                  },
+            return Column(
+              children: [
+                Expanded(
+                  child: ListView.separated(
+                    padding: EdgeInsets.zero,
+                    itemCount: items.length,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      return CartItemCard(
+                        item: items[index],
+                        cartService: cartService,
+                        onRefresh: _refresh,
+                      );
+                    },
+                  ),
                 ),
-              ),
 
-              const PaymentSection(),
+                const PaymentSection(),
 
-              SummarySection(
-                subtotal: subtotal,
-                biayaLayanan: biayaLayanan,
-              ),
+                SummarySection(subtotal: subtotal, biayaLayanan: biayaLayanan),
 
-              CheckoutBar(
-                total: total,
-                onPay: () => _showConfirmDialog(total),
-              ),
-            ],
-          );
-        },
+                CheckoutBar(
+                  total: total,
+                  onPay: () => _showConfirmDialog(total),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

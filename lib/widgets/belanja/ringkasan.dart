@@ -45,10 +45,11 @@ class SummarySection extends StatelessWidget {
 
 Widget _section({required Widget child}) {
   return Container(
-    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    width: double.infinity, // ⬅️ penting agar memanjang
+    margin: const EdgeInsets.symmetric(vertical: 6),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: Colors.grey.shade100,
+      color: Colors.grey.shade200,
       borderRadius: BorderRadius.circular(12),
     ),
     child: child,

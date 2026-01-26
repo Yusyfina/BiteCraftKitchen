@@ -23,7 +23,7 @@ class OrderService {
     if (items.isEmpty) {
       throw Exception('Keranjang kosong');
     }
-    
+
     final noOrder = await generateNoOrder();
 
     final user = _auth.currentUser;
@@ -74,26 +74,26 @@ class OrderService {
   }
 
   Future<String> generateNoOrder() async {
-  final ref = _db.collection('counter').doc('order');
+    final ref = _db.collection('counter').doc('order');
 
-  return _db.runTransaction((transaction) async {
-    final snapshot = await transaction.get(ref);
+    return _db.runTransaction((transaction) async {
+      final snapshot = await transaction.get(ref);
 
-    int last = snapshot.exists ? snapshot['value'] : 0;
-    int next = last + 1;
+      int last = snapshot.exists ? snapshot['value'] : 0;
+      int next = last + 1;
 
-    transaction.set(ref, {'value': next});
+      transaction.set(ref, {'value': next});
 
-    return 'ORD-${next.toString().padLeft(4, '0')}';
-  });
-}
+      return 'ORD-${next.toString().padLeft(4, '0')}';
+    });
+  }
 
-Future<String> getNamaKasir() async {
-  final uid = _auth.currentUser!.uid;
+  Future<String> getNamaKasir() async {
+    final uid = _auth.currentUser!.uid;
 
-  final doc = await _db.collection('akun').doc(uid).get();
-  return doc['nama'];
-}
+    final doc = await _db.collection('akun').doc(uid).get();
+    return doc['nama'];
+  }
 
   // Ambil pesenan berdasarkan ID
   Stream<DocumentSnapshot<Map<String, dynamic>>> getOrderById(String orderId) {

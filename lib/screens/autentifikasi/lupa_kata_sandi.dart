@@ -86,10 +86,7 @@ class _LupaKataSandiState extends State<LupaKataSandi> {
           children: [
             const SizedBox(height: 20),
 
-            const Text(
-              'Lupa\nKata Sandi',
-              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
-            ),
+            const Text('Lupa\nKata Sandi', style: TextStyle(fontSize: 29)),
 
             const SizedBox(height: 12),
 

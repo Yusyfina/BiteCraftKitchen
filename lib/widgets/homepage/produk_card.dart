@@ -19,7 +19,7 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F2),
+        color: Colors.grey.shade200,
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
@@ -53,11 +53,11 @@ class ProductCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 20,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -65,7 +65,7 @@ class ProductCard extends StatelessWidget {
                     Text(
                       'Rp.${price ~/ 1000}K',
                       style: const TextStyle(
-                        fontSize: 18, // ⬆️ dari default
+                        fontSize: 14, // ⬆️ dari default
                         color: primaryColor,
                         fontWeight: FontWeight.bold,
                       ),
@@ -73,7 +73,7 @@ class ProductCard extends StatelessWidget {
                     InkWell(
                       onTap: onAdd,
                       child: const CircleAvatar(
-                        radius: 14,
+                        radius: 12,
                         backgroundColor: buttonColor,
                         child: Icon(Icons.add, size: 16, color: Colors.white),
                       ),

@@ -3,20 +3,56 @@ import 'package:flutter/material.dart';
 class SearchBarWidget extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
-  const SearchBarWidget({super.key, required this.onChanged});
+  const SearchBarWidget({
+    super.key,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      onChanged: onChanged,
-      decoration: InputDecoration(
-        hintText: 'Cari',
-        prefixIcon: const Icon(Icons.search),
-        filled: true,
-        fillColor: Colors.grey.shade200,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
+    return SizedBox(
+      height: 50,
+      child: TextField(
+        onChanged: onChanged,
+        style: const TextStyle(
+          fontSize: 13,
+        ),
+        decoration: InputDecoration(
+          hintText: 'Cari',
+          hintStyle: TextStyle(
+            fontSize: 16,
+            color: Colors.grey.shade600,
+          ),
+
+          contentPadding: const EdgeInsets.symmetric(
+            vertical: 8,
+            horizontal: 10,
+          ),
+
+          prefixIcon: Icon(
+            Icons.search,
+            size: 18,
+            color: Colors.grey.shade600,
+          ),
+          prefixIconConstraints: const BoxConstraints(
+            minWidth: 50,
+            minHeight: 36,
+          ),
+
+          filled: true,
+          fillColor: Colors.grey.shade200,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(20),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(20),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(20),
+            borderSide: BorderSide.none,
+          ),
         ),
       ),
     );

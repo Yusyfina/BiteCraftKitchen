@@ -31,10 +31,10 @@ class TampilanAwal extends StatelessWidget {
 
                   // Gambar
                   CircleAvatar(
-                    radius: size.width * 0.25,
+                    radius: size.width * 0.37,
                     backgroundColor: Colors.white,
                     child: Padding(
-                      padding: EdgeInsets.all(size.width * 0.03),
+                      padding: EdgeInsets.all(size.width * 0.035),
                       child: Image.asset(
                         'assets/images/splashscreen.png',
                         fit: BoxFit.contain,
@@ -49,17 +49,18 @@ class TampilanAwal extends StatelessWidget {
                     'Nikmati\nMakananmu',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: size.width * 0.07,
-                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Poppins',
+                      fontSize: size.width * 0.090,
+                      fontWeight: FontWeight.w600,
                       color: Colors.white,
                     ),
                   ),
 
-                  SizedBox(height: size.height * 0.06),
+                  SizedBox(height: size.height * 0.04),
 
                   // Tombol mulai
                   SizedBox(
-                    width: size.width * 0.7,
+                    width: size.width * 0.45,
                     height: size.height * 0.06,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
@@ -75,8 +76,9 @@ class TampilanAwal extends StatelessWidget {
                       child: Text(
                         'Mulai',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           color: textColor,
-                          fontSize: size.width * 0.045,
+                          fontSize: size.width * 0.05,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

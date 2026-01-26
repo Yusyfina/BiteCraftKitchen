@@ -5,6 +5,7 @@ import 'laporan_penjualan.dart';
 import 'package:pesanmakan/screens/autentifikasi/masuk.dart';
 import 'package:pesanmakan/widgets/admin/admin_header.dart';
 import 'package:pesanmakan/widgets/admin/admin_menu.dart';
+import 'package:pesanmakan/screens/profil/edit_profil.dart';
 
 class AdminHomePage extends StatelessWidget {
   const AdminHomePage({super.key});
@@ -14,7 +15,7 @@ class AdminHomePage extends StatelessWidget {
     final uid = FirebaseAuth.instance.currentUser!.uid;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: Colors.white,
       body: FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
         future: FirebaseFirestore.instance.collection('akun').doc(uid).get(),
         builder: (context, snapshot) {
@@ -28,10 +29,20 @@ class AdminHomePage extends StatelessWidget {
 
           final data = snapshot.data!.data()!;
           final nama = data['nama'] ?? 'Admin';
+          final photoBase64 = data['photoBase64'];
 
           return Column(
             children: [
-              AdminHeader(nama: nama),
+              AdminHeader(
+                nama: nama,
+                photoBase64: photoBase64,
+                onEdit: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const EditProfilPage()),
+                  );
+                },
+              ),
 
               const SizedBox(height: 16),
               AdminMenuItem(

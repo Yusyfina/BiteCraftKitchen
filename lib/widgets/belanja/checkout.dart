@@ -14,7 +14,7 @@ class CheckoutBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text('Total:', style: TextStyle(color: Colors.grey.shade700)),
+          Text('Total:', style: TextStyle(color: Colors.grey.shade600)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: primaryColor,

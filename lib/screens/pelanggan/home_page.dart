@@ -6,8 +6,11 @@ import 'package:pesanmakan/widgets/homepage/promo.dart';
 import 'package:pesanmakan/services/produk.dart';
 import 'package:pesanmakan/services/keranjang.dart';
 import 'package:pesanmakan/models/produk.dart';
-import 'package:pesanmakan/screens/main_state.dart';
+import 'package:pesanmakan/main_state.dart';
 import 'detail_produk.dart';
+import 'dart:convert';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -34,7 +37,7 @@ class _HomePageState extends State<HomePage> {
           physics: const BouncingScrollPhysics(),
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: size.width * 0.04,
+              horizontal: size.width * 0.08,
               vertical: size.height * 0.02,
             ),
             child: Column(
@@ -47,7 +50,7 @@ class _HomePageState extends State<HomePage> {
                       child: Text(
                         'Menu',
                         style: TextStyle(
-                          fontSize: size.width * 0.055,
+                          fontSize: size.width * 0.067,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -57,12 +60,8 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.grey.shade200,
                         shape: BoxShape.circle,
                       ),
-                      child: IconButton(
-                        icon: Icon(
-                          Icons.person_outline,
-                          size: size.width * 0.065,
-                        ),
-                        onPressed: () {
+                      child: GestureDetector(
+                        onTap: () {
                           final mainState = context
                               .findAncestorStateOfType<MainPageState>();
                           if (mainState != null && mounted) {
@@ -71,6 +70,41 @@ class _HomePageState extends State<HomePage> {
                             });
                           }
                         },
+                        child:
+                            StreamBuilder<
+                              DocumentSnapshot<Map<String, dynamic>>
+                            >(
+                              stream: FirebaseFirestore.instance
+                                  .collection('akun')
+                                  .doc(FirebaseAuth.instance.currentUser!.uid)
+                                  .snapshots(),
+                              builder: (context, snapshot) {
+                                String? photoBase64;
+
+                                if (snapshot.hasData && snapshot.data!.exists) {
+                                  photoBase64 = snapshot.data!
+                                      .data()?['photoBase64'];
+                                }
+
+                                return CircleAvatar(
+                                  radius: size.width * 0.06,
+                                  backgroundColor: Colors.grey.shade200,
+                                  backgroundImage:
+                                      photoBase64 != null &&
+                                          photoBase64.isNotEmpty
+                                      ? MemoryImage(base64Decode(photoBase64))
+                                      : null,
+                                  child:
+                                      photoBase64 == null || photoBase64.isEmpty
+                                      ? Icon(
+                                          Icons.person_outline,
+                                          size: size.width * 0.06,
+                                          color: Colors.grey,
+                                        )
+                                      : null,
+                                );
+                              },
+                            ),
                       ),
                     ),
                   ],
@@ -87,7 +121,7 @@ class _HomePageState extends State<HomePage> {
                   },
                 ),
 
-                SizedBox(height: size.height * 0.02),
+                SizedBox(height: size.height * 0.03),
 
                 // Kategori
                 CategoryWidget(
@@ -99,14 +133,14 @@ class _HomePageState extends State<HomePage> {
                   },
                 ),
 
-                SizedBox(height: size.height * 0.03),
+                SizedBox(height: size.height * 0.0005),
 
                 // Promosi
                 Text(
                   'Promosi',
                   style: TextStyle(
-                    fontSize: size.width * 0.045,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
+                    fontSize: size.width * 0.048,
                   ),
                 ),
 
@@ -120,12 +154,12 @@ class _HomePageState extends State<HomePage> {
                 Text(
                   'Populer',
                   style: TextStyle(
-                    fontSize: size.width * 0.045,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
+                    fontSize: size.width * 0.048,
                   ),
                 ),
 
-                SizedBox(height: size.height * 0.02),
+                SizedBox(height: size.height * 0.012),
 
                 // Produk
                 StreamBuilder<List<Product>>(
@@ -163,9 +197,9 @@ class _HomePageState extends State<HomePage> {
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                            childAspectRatio: 0.75,
+                            crossAxisSpacing: 20,
+                            mainAxisSpacing: 20,
+                            childAspectRatio: 0.80,
                           ),
                       itemCount: products.length,
                       itemBuilder: (context, index) {
@@ -186,7 +220,6 @@ class _HomePageState extends State<HomePage> {
                             price: product.harga,
                             imageUrl: product.imageUrl,
                             onAdd: () async {
-                              // 🔧 PERBAIKAN WARNING (TANPA UBAH UI / LOGIC)
                               final messenger = ScaffoldMessenger.of(context);
 
                               await cartService.addToCart(product);

@@ -43,7 +43,7 @@ class _LupaKataSandi2State extends State<LupaKataSandi2> {
 
                   const Text(
                     'Kirim ulang\nemail',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 29),
                   ),
 
                   const SizedBox(height: 12),

@@ -19,6 +19,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'BiteCraft Kitchen',
+
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        fontFamily: 'Poppins',
+      ),
+
       initialRoute: AppRoutes.awal,
       routes: AppRoutes.routes,
     );

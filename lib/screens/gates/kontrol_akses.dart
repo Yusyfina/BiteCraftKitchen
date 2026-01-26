@@ -3,7 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:pesanmakan/screens/autentifikasi/masuk.dart';
 import 'package:pesanmakan/screens/admin/admin_homepage.dart';
-import 'package:pesanmakan/screens/main_state.dart';
+import 'package:pesanmakan/main_state.dart';
 
 class KontrolAkses extends StatelessWidget {
   const KontrolAkses({super.key});

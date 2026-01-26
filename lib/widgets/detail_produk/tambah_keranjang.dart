@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pesanmakan/models/produk.dart';
 import 'package:pesanmakan/services/keranjang.dart';
 import 'package:pesanmakan/utils/warna.dart';
-import 'package:pesanmakan/screens/main_state.dart';
+import 'package:pesanmakan/main_state.dart';
 
 class AddToCartButton extends StatelessWidget {
   final Product product;
@@ -36,11 +36,25 @@ class AddToCartButton extends StatelessWidget {
           if (mainState != null && mainState.mounted) {
             mainState.goToCart();
           }
-          
+
           messenger.showSnackBar(
-            const SnackBar(content: Text('Produk ditambahkan ke keranjang')),
+            SnackBar(
+              content: RichText(
+                text: TextSpan(
+                  style: const TextStyle(color: Colors.white),
+                  children: [
+                    TextSpan(
+                      text: product.nama,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const TextSpan(text: ' ditambahkan ke keranjang'),
+                  ],
+                ),
+              ),
+            ),
           );
         },
+
         child: const Text(
           'Tambah Keranjang',
           style: TextStyle(

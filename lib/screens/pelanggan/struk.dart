@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:pesanmakan/screens/main_state.dart';
+import 'package:pesanmakan/main_state.dart';
 
 class ReceiptPage extends StatelessWidget {
   final String orderId;
@@ -108,11 +108,9 @@ class ReceiptPage extends StatelessWidget {
                       total: _toInt(data['total']),
                     ),
                     const Divider(),
-
                     _payment(
-                      method: data['paymentMethod']?.toString() ?? '-',
+                      total: _toInt(data['total']),
                       bayar: _toInt(data['paidAmount']),
-                      kembali: _toInt(data['change']),
                     ),
 
                     const SizedBox(height: 16),
@@ -135,16 +133,20 @@ class ReceiptPage extends StatelessWidget {
 
   // Header toko
   Widget _header() {
-    return Column(
-      children: const [
-        Text(
-          'BiteCraft Kitchen',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
-        SizedBox(height: 4),
-        Text('Jl. Soekarno Hatta No.123'),
-        Text('Telp. 085723974973'),
-      ],
+    return Center(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: const [
+          Text(
+            'BiteCraft Kitchen',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 4),
+          Text('Jl. Soekarno Hatta No.123', textAlign: TextAlign.center),
+          Text('Telp. 085723974973', textAlign: TextAlign.center),
+        ],
+      ),
     );
   }
 
@@ -183,7 +185,10 @@ class ReceiptPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${index + 1}. $nama'),
+              Text(
+                '${index + 1}. $nama',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [Text('$qty x Rp. $harga'), Text('Rp. $total')],
@@ -213,43 +218,43 @@ class ReceiptPage extends StatelessWidget {
   }
 
   // Pembayaran
-  Widget _payment({
-    required String method,
-    required int bayar,
-    required int kembali,
-  }) {
+  Widget _payment({required int total, required int bayar}) {
+    final int kembali = bayar - total;
+
     return Column(
       children: [
-        _row('Bayar ($method)', 'Rp. $bayar'),
-        _row('Kembali', 'Rp. $kembali'),
+        _row('Bayar (Tunai)', 'Rp. $bayar'),
+
+        // Kembali hanya muncul kalau ada kembalian
+        if (kembali > 0) _row('Kembali', 'Rp. $kembali'),
       ],
     );
   }
+}
 
-  // Untuk baris pada ringkasan
-  Widget _row(String left, String right, {bool isBold = false}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            left,
-            style: TextStyle(fontWeight: isBold ? FontWeight.bold : null),
-          ),
-          Text(
-            right,
-            style: TextStyle(fontWeight: isBold ? FontWeight.bold : null),
-          ),
-        ],
-      ),
-    );
-  }
+// Untuk baris pada ringkasan
+Widget _row(String left, String right, {bool isBold = false}) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 2),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          left,
+          style: TextStyle(fontWeight: isBold ? FontWeight.bold : null),
+        ),
+        Text(
+          right,
+          style: TextStyle(fontWeight: isBold ? FontWeight.bold : null),
+        ),
+      ],
+    ),
+  );
+}
 
-  int _toInt(dynamic value) {
-    if (value is int) return value;
-    if (value is double) return value.toInt();
-    if (value is String) return int.tryParse(value) ?? 0;
-    return 0;
-  }
+int _toInt(dynamic value) {
+  if (value is int) return value;
+  if (value is double) return value.toInt();
+  if (value is String) return int.tryParse(value) ?? 0;
+  return 0;
 }
