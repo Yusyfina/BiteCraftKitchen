@@ -28,7 +28,7 @@ class ProductHeader extends StatelessWidget {
             child: CircleAvatar(
               backgroundColor: Colors.white,
               child: IconButton(
-                icon: const Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back, color: primaryColor),
                 onPressed: () => Navigator.pop(context),
               ),
             ),

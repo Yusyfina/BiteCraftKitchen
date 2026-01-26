@@ -200,7 +200,7 @@ class _HomePageState extends State<HomePage> {
                             crossAxisCount: 2,
                             crossAxisSpacing: 20,
                             mainAxisSpacing: 20,
-                            childAspectRatio: 0.80,
+                            childAspectRatio: 0.68,
                           ),
                       itemCount: products.length,
                       itemBuilder: (context, index) {

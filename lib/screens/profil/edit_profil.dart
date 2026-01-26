@@ -141,7 +141,7 @@ class _EditProfilPageState extends State<EditProfilPage> {
                 GestureDetector(
                   onTap: _pickImage,
                   child: CircleAvatar(
-                    backgroundColor: primaryColor,
+                    backgroundColor: secondaryColor,
                     radius: 45,
                     backgroundImage: avatarImage,
                     child: avatarImage == null
@@ -159,7 +159,14 @@ class _EditProfilPageState extends State<EditProfilPage> {
                       final confirm = await showDialog<bool>(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('Hapus Foto Profil'),
+                          title: const Text(
+                            'Hapus Foto Profil',
+                            style: TextStyle(
+                              color: primaryColor,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+
                           content: const Text(
                             'Yakin ingin menghapus foto profil?',
                           ),

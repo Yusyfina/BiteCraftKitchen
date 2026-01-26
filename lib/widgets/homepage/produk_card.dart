@@ -33,11 +33,9 @@ class ProductCard extends StatelessWidget {
             padding: const EdgeInsets.all(6),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: Image.network(
-                imageUrl,
-                height: 120,
-                width: double.infinity,
-                fit: BoxFit.contain,
+              child: AspectRatio(
+                aspectRatio: 1, 
+                child: Image.network(imageUrl, fit: BoxFit.contain),
               ),
             ),
           ),
@@ -65,7 +63,7 @@ class ProductCard extends StatelessWidget {
                     Text(
                       'Rp.${price ~/ 1000}K',
                       style: const TextStyle(
-                        fontSize: 14, // ⬆️ dari default
+                        fontSize: 14, 
                         color: primaryColor,
                         fontWeight: FontWeight.bold,
                       ),

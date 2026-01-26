@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pesanmakan/utils/warna.dart';
 
 class SearchBarWidget extends StatelessWidget {
   final ValueChanged<String> onChanged;
@@ -21,7 +22,7 @@ class SearchBarWidget extends StatelessWidget {
           hintText: 'Cari',
           hintStyle: TextStyle(
             fontSize: 16,
-            color: Colors.grey.shade600,
+            color: primaryColor,
           ),
 
           contentPadding: const EdgeInsets.symmetric(
@@ -32,7 +33,7 @@ class SearchBarWidget extends StatelessWidget {
           prefixIcon: Icon(
             Icons.search,
             size: 18,
-            color: Colors.grey.shade600,
+            color: primaryColor,
           ),
           prefixIconConstraints: const BoxConstraints(
             minWidth: 50,
