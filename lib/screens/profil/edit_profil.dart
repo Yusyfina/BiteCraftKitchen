@@ -141,7 +141,7 @@ class _EditProfilPageState extends State<EditProfilPage> {
                 GestureDetector(
                   onTap: _pickImage,
                   child: CircleAvatar(
-                    backgroundColor: secondaryColor,
+                    backgroundColor: primaryColor,
                     radius: 45,
                     backgroundImage: avatarImage,
                     child: avatarImage == null

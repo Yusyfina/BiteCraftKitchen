@@ -178,6 +178,7 @@ class _BuatAkunState extends State<BuatAkun> {
                   ),
                   suffixIcon: IconButton(
                     icon: Icon(
+                      color:primaryColor,
                       isPasswordHidden
                           ? Icons.visibility_off
                           : Icons.visibility,

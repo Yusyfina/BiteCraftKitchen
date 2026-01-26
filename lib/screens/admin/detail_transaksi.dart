@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/intl.dart';
+import 'package:pesanmakan/utils/warna.dart';
 
 class DetailTransaksiPage extends StatelessWidget {
   final String orderId;
@@ -9,12 +10,17 @@ class DetailTransaksiPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail Transaksi')),
-      body: FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
-        future: FirebaseFirestore.instance
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: const Text('Detail Transaksi'),
+        backgroundColor: primaryColor,
+        foregroundColor: Colors.white,
+      ),
+      body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
+        stream: FirebaseFirestore.instance
             .collection('orders')
             .doc(orderId)
-            .get(),
+            .snapshots(),
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
@@ -54,6 +60,7 @@ class DetailTransaksiPage extends StatelessWidget {
               Text(
                 'Total: Rp ${data['total']}',
                 style: const TextStyle(
+                  color: primaryColor,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
