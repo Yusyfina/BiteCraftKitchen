@@ -43,8 +43,8 @@ class AddonItem extends StatelessWidget {
               ),
             ),
             Positioned(
-              bottom: -2,
-              right: -2,
+              bottom: -8,
+              right: -8,
               child: GestureDetector(
                 onTap: onAdd,
                 child: CircleAvatar(

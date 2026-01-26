@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pesanmakan/utils/warna.dart';
 import 'package:pesanmakan/widgets/homepage/kategori_menu.dart';
 import 'package:pesanmakan/widgets/homepage/pencarian.dart';
 import 'package:pesanmakan/widgets/homepage/produk_card.dart';
@@ -87,7 +88,7 @@ class _HomePageState extends State<HomePage> {
                                 }
 
                                 return CircleAvatar(
-                                  radius: size.width * 0.06,
+                                  radius: size.width * 0.08,
                                   backgroundColor: Colors.grey.shade200,
                                   backgroundImage:
                                       photoBase64 != null &&
@@ -99,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                                       ? Icon(
                                           Icons.person_outline,
                                           size: size.width * 0.06,
-                                          color: Colors.grey,
+                                          color: primaryColor,
                                         )
                                       : null,
                                 );

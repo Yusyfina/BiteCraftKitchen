@@ -172,7 +172,7 @@ class LaporanPenjualanPage extends StatelessWidget {
                               _BodyCell(
                                 'Rp ${_rupiah(total)}',
                                 isBold: true,
-                                color: Colors.red,
+                                color: Colors.black,
                               ),
                             ],
                           );

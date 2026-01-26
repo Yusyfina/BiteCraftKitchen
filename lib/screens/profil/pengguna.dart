@@ -162,7 +162,7 @@ class ProfilPage extends StatelessWidget {
                   ? MemoryImage(base64Decode(photoBase64))
                   : null,
               child: photoBase64 == null || photoBase64.isEmpty
-                  ? const Icon(Icons.person, size: 30, color: Colors.grey)
+                  ? const Icon(Icons.person, size: 30, color: primaryColor)
                   : null,
             ),
           ),
@@ -218,7 +218,7 @@ class ProfilPage extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(Icons.chevron_right, color: Colors.grey.shade400),
+            Icon(Icons.chevron_right, color: primaryColor),
           ],
         ),
       ),

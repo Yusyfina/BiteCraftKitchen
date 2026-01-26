@@ -64,6 +64,7 @@ class _BelanjaPageState extends State<BelanjaPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
+
           titlePadding: EdgeInsets.zero,
           title: Container(
             padding: const EdgeInsets.all(12),
@@ -81,11 +82,22 @@ class _BelanjaPageState extends State<BelanjaPage> {
               ),
             ),
           ),
-          content: const Text(
-            'Apakah Pesanan Anda Sudah Benar?',
-            textAlign: TextAlign.center,
+
+          contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 10),
+          content: const SizedBox(
+            width: double.infinity,
+            child: Text(
+              'Apakah Pesanan Anda Sudah Benar?',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 15),
+            ),
           ),
+
           actionsAlignment: MainAxisAlignment.spaceBetween,
+          actionsPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 10,
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -97,6 +109,10 @@ class _BelanjaPageState extends State<BelanjaPage> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: primaryColor,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                 ),

@@ -41,7 +41,7 @@ class AdminHeader extends StatelessWidget {
               backgroundColor: Colors.white,
               backgroundImage: avatar,
               child: avatar == null
-                  ? const Icon(Icons.person, size: 32)
+                  ? const Icon(Icons.person, size: 32, color: primaryColor)
                   : null,
             ),
           ),

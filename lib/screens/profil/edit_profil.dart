@@ -75,30 +75,41 @@ class _EditProfilPageState extends State<EditProfilPage> {
     }
   }
 
+  Future<void> _hapusFotoProfil() async {
+    setState(() {
+      _image = null;
+      _photoBase64 = null;
+    });
+
+    await FirebaseFirestore.instance.collection('akun').doc(uid).update({
+      'photoBase64': FieldValue.delete(),
+    });
+  }
+
   Future<void> _simpan() async {
     setState(() => _loading = true);
 
     try {
-      String? base64Image;
+      final Map<String, dynamic> data = {'nama': _namaController.text.trim()};
 
       if (_image != null) {
         final bytes = await _image!.readAsBytes();
-        base64Image = base64Encode(bytes);
+        data['photoBase64'] = base64Encode(bytes);
+      } else if (_photoBase64 == null) {
+        data['photoBase64'] = FieldValue.delete();
       }
 
-      await FirebaseFirestore.instance.collection('akun').doc(uid).set({
-        'nama': _namaController.text.trim(),
-        if (base64Image != null) 'photoBase64': base64Image,
-      }, SetOptions(merge: true));
+      await FirebaseFirestore.instance
+          .collection('akun')
+          .doc(uid)
+          .set(data, SetOptions(merge: true));
 
       if (!mounted) return;
       Navigator.pop(context);
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Gagal menyimpan profil')));
-      }
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Gagal menyimpan profil')));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -115,20 +126,74 @@ class _EditProfilPageState extends State<EditProfilPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Edit Profil')),
+      appBar: AppBar(
+        title: const Text('Edit Profil'),
+        backgroundColor: primaryColor,
+        foregroundColor: Colors.white,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            GestureDetector(
-              onTap: _pickImage,
-              child: CircleAvatar(
-                radius: 45,
-                backgroundImage: avatarImage,
-                child: avatarImage == null
-                    ? const Icon(Icons.add_a_photo, size: 30)
-                    : null,
-              ),
+            Stack(
+              alignment: Alignment.bottomRight,
+              children: [
+                GestureDetector(
+                  onTap: _pickImage,
+                  child: CircleAvatar(
+                    backgroundColor: primaryColor,
+                    radius: 45,
+                    backgroundImage: avatarImage,
+                    child: avatarImage == null
+                        ? const Icon(
+                            Icons.add_a_photo,
+                            size: 30,
+                            color: Colors.white,
+                          )
+                        : null,
+                  ),
+                ),
+                if (avatarImage != null)
+                  GestureDetector(
+                    onTap: () async {
+                      final confirm = await showDialog<bool>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: const Text('Hapus Foto Profil'),
+                          content: const Text(
+                            'Yakin ingin menghapus foto profil?',
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              child: const Text('Batal'),
+                            ),
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, true),
+                              child: const Text(
+                                'Hapus',
+                                style: TextStyle(color: Colors.red),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+
+                      if (confirm == true) {
+                        await _hapusFotoProfil();
+                      }
+                    },
+                    child: CircleAvatar(
+                      radius: 14,
+                      backgroundColor: Colors.red,
+                      child: const Icon(
+                        Icons.close,
+                        size: 16,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             const SizedBox(height: 20),
             TextField(
@@ -140,15 +205,11 @@ class _EditProfilPageState extends State<EditProfilPage> {
                   borderSide: BorderSide(color: primaryColor, width: 2),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color.fromARGB(255, 54, 13, 13),
-                  ),
+                  borderSide: BorderSide(color: Colors.black),
                 ),
               ),
             ),
-
             const SizedBox(height: 24),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -160,7 +221,6 @@ class _EditProfilPageState extends State<EditProfilPage> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-
                 onPressed: _loading ? null : _simpan,
                 child: _loading
                     ? const SizedBox(

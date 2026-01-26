@@ -21,6 +21,7 @@ class MyApp extends StatelessWidget {
       title: 'BiteCraft Kitchen',
 
       theme: ThemeData(
+        useMaterial3: false,
         scaffoldBackgroundColor: Colors.white,
         fontFamily: 'Poppins',
       ),

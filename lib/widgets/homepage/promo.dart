@@ -7,19 +7,16 @@ class PromoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 130, // 🔥 dari 150 → lebih ramping
+      height: 130,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           // Kartu Promo
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 16, // 🔥 dari 24 → 16
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22), // 🔥 sedikit lebih kecil
+              borderRadius: BorderRadius.circular(22),
               gradient: LinearGradient(
                 colors: [primaryColor, secondaryColor],
                 begin: Alignment.topLeft,
@@ -32,27 +29,21 @@ class PromoWidget extends StatelessWidget {
               children: const [
                 Text(
                   'Penawaran Hari ini',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 12, // 🔥 dari 14
-                  ),
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
                 ),
                 SizedBox(height: 6),
                 Text(
                   'Gratis Kentang Goreng',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 18, // 🔥 dari 22
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 SizedBox(height: 6),
                 Text(
                   'Minimal pemesanan Rp150K',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 12, // 🔥 dari 14
-                  ),
+                  style: TextStyle(color: Colors.white, fontSize: 12),
                 ),
               ],
             ),
@@ -61,10 +52,10 @@ class PromoWidget extends StatelessWidget {
           // Gambar Kentang
           Positioned(
             right: -6,
-            top: -20, // 🔥 lebih masuk
+            top: -24,
             child: Image.network(
               'https://raw.githubusercontent.com/Yusyfina/gambar-bitecraftkitchenflutter/main/kentang.png',
-              width: 150, // 🔥 dari 160 → 120
+              width: 150,
               fit: BoxFit.contain,
             ),
           ),

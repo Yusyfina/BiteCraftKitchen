@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pesanmakan/utils/warna.dart';
 
 class AdminMenuItem extends StatelessWidget {
   final IconData icon;
@@ -20,12 +21,9 @@ class AdminMenuItem extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      margin: EdgeInsets.symmetric(
-        horizontal: size.width * 0.08, // ⬅️ pinggir kiri kanan
-        vertical: 6,
-      ),
+      margin: EdgeInsets.symmetric(horizontal: size.width * 0.08, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.grey.shade200, // ⬅️ KOTAK GREY
+        color: Colors.grey.shade200,
         borderRadius: BorderRadius.circular(12),
       ),
       child: InkWell(
@@ -35,10 +33,7 @@ class AdminMenuItem extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              Icon(
-                icon,
-                color: isLogout ? Colors.red : Colors.black,
-              ),
+              Icon(icon, color: isLogout ? Colors.red : Colors.black),
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
@@ -50,10 +45,7 @@ class AdminMenuItem extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
-                color: Colors.grey,
-              ),
+              const Icon(Icons.chevron_right, color: primaryColor),
             ],
           ),
         ),
